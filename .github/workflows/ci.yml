@@ -1,0 +1,61 @@
+# Pipeline d'intégration continue (CI) — Gestify
+#
+# Déclenché à chaque push sur main et à chaque pull request.
+#   1) job « test »   : installe Python + dépendances et lance pytest.
+#   2) job « docker »  : ne démarre que si les tests passent, et reconstruit
+#                        l'image Docker à partir du Dockerfile (sans la publier).
+#
+# Onglet « Actions » du dépôt GitHub pour suivre l'exécution.
+
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  # ─────────────────────────────────────────────────────────────────────────
+  # 1) Tests : exécute la suite pytest du projet
+  # ─────────────────────────────────────────────────────────────────────────
+  test:
+    name: Tests (pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip                 # met en cache les paquets pip entre exécutions
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Lancer les tests
+        run: pytest
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # 2) Build Docker : vérifie que l'image se construit (après succès des tests)
+  # ─────────────────────────────────────────────────────────────────────────
+  docker:
+    name: Build image Docker
+    needs: test                      # barrière : ne démarre que si « test » réussit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Préparer Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Construire l'image (sans publication)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false                # build seulement, aucune publication vers un registre
+          tags: gestify:ci
+          cache-from: type=gha       # réutilise le cache de couches GitHub Actions
+          cache-to: type=gha,mode=max

@@ -1,0 +1,40 @@
+# Garde le contexte de build léger : on n'envoie au démon Docker que le
+# strict nécessaire (requirements.txt + app/).
+
+# Environnements virtuels / dépendances locales
+.venv/
+venv/
+
+# Caches Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Données de persistance (recréées au runtime, montées en volume)
+data/
+
+# Historique et métadonnées de version
+.git/
+.gitignore
+
+# Tests, specs et docs : inutiles à l'exécution de l'image
+tests/
+specs/
+.claude/
+.specify/
+README.md
+requis.md
+pyproject.toml
+
+# Fichiers système / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Docker & CI : inutiles à l'intérieur de l'image
+Dockerfile
+.dockerignore
+docker-compose.yml
+.github/

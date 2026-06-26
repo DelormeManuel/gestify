@@ -1,0 +1,17 @@
+# Définit le service Gestify pour Docker Desktop / docker compose.
+# Le port, le volume et le redémarrage sont enregistrés ici : une fois le
+# conteneur créé, on le démarre/arrête d'un clic depuis l'interface Docker.
+
+services:
+  gestify:
+    build: .                      # construit l'image à partir du Dockerfile local
+    image: gestify:latest         # ...et la nomme « gestify:latest »
+    container_name: gestify       # nom stable affiché dans Docker Desktop
+    ports:
+      - "8080:8080"               # http://localhost:8080 -> port 8080 du conteneur
+    volumes:
+      - gestify-data:/app/data    # persiste data/gestify_data.bin entre les démarrages
+    restart: unless-stopped       # redémarre tout seul, sauf si TU l'as arrêté
+
+volumes:
+  gestify-data:                   # volume nommé géré par Docker (visible dans l'onglet Volumes)
