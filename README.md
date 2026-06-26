@@ -1,5 +1,7 @@
 # Gestify — Gestion de projets Pixel & Co.
 
+[![CI](https://github.com/DelormeManuel/gestify/actions/workflows/ci.yml/badge.svg)](https://github.com/DelormeManuel/gestify/actions/workflows/ci.yml)
+
 Application **web** de gestion de projets pour le commanditaire **Pixel & Co.**, accessible localement à l'adresse <http://localhost:8080>. Hiérarchie de travail : **Projet → User Story → Tâches**. Interface moderne basée sur [NiceGUI](https://nicegui.io), persistance dans un fichier binaire unique (FR-017/018/019), tableau de bord Kanban interactif avec **drag-and-drop**.
 
 ## Fonctionnalités
